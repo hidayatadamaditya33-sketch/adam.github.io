@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kontak - AdamMart</title><link rel="stylesheet" href="css/style.css"></head><body>
+<div class="container">
+  <header class="header"><a class="brand" href="index.html"><div class="logo">AM</div><div><strong>AdamMart</strong></div></a>
+  <nav><ul><li><a href="index.html">Beranda</a></li><li><a href="products.html">Produk</a></li><li><a href="register.html">Daftar</a></li><li><a href="add-product.html">Jual</a></li><li><a href="contact.html">Kontak</a></li></ul></nav></header>
+
+  <section class="card" style="margin-top:12px">
+    <h2>Hubungi Kami / Buku Tamu</h2>
+    <p>Isi pesan Anda, dan admin akan merespons lewat email (demo).</p>
+    <form id="guestForm" onsubmit="return saveGuest(event)">
+      <label for="gname">Nama</label>
+      <input id="gname" name="gname" type="text" required>
+      <label for="gemail">Email</label>
+      <input id="gemail" name="gemail" type="email" required>
+      <label for="message">Pesan</label>
+      <textarea id="message" name="message" rows="4" required></textarea>
+      <button type="submit">Kirim</button>
+    </form>
+
+    <div id="guestList" style="margin-top:12px"></div>
+  </section>
+
+  <footer class="footer card">© 2025 AdamMart</footer>
+</div>
+<script>
+function saveGuest(e){
+  e.preventDefault();
+  const name=document.getElementById('gname').value.trim();
+  const email=document.getElementById('gemail').value.trim();
+  const msg=document.getElementById('message').value.trim();
+  if(!name||!email||!msg){ alert('Lengkapi semua field'); return false; }
+  const guests=JSON.parse(localStorage.getItem('pk_guests')||'[]');
+  guests.push({name,email,msg,when:new Date().toLocaleString()});
+  localStorage.setItem('pk_guests', JSON.stringify(guests));
+  renderGuests();
+  document.getElementById('guestForm').reset();
+  return false;
+}
+function renderGuests(){
+  const guests=JSON.parse(localStorage.getItem('pk_guests')||'[]');
+  if(!guests.length){ document.getElementById('guestList').innerHTML='<p class="note">Belum ada pesan.</p>'; return; }
+  let html='<table class="table"><tr><th>Nama</th><th>Email</th><th>Pesan</th></tr>';
+  guests.forEach(g=> html += `<tr><td>${g.name}</td><td>${g.email}</td><td>${g.msg}</td></tr>`);
+  html += '</table>';
+  document.getElementById('guestList').innerHTML = html;
+}
+renderGuests();
+</script>
+</body></html>

@@ -1,0 +1,48 @@
+/* styles/style.css - Minimal responsive layout */
+:root{
+  --accent:#38d163;
+  --muted:#6b6b6b;
+  --card:#ffffff;
+  --bg:#ffffff;
+  --radius:10px;
+  --maxw:980px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#222;line-height:1.45}
+.container{max-width:var(--maxw);margin:28px auto;padding:18px}
+.header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.logo{width:48px;height:48px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#3aafa9);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:10px}
+nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px}
+nav a:hover{background:#ffffff;color:var(--accent)}
+
+.hero{background:linear-gradient(90deg, #eaf6f6, #ffffff);padding:24px;border-radius:12px;margin-top:12px;display:flex;gap:18px;align-items:center}
+.hero .left{flex:1}
+.hero h1{margin:0 0 6px 0}
+.hero p{margin:0;color:var(--muted)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--card);padding:12px;border-radius:var(--radius);box-shadow:0 8px 18px rgba(18,24,28,0.06)}
+
+.product-thumb{width:100%;height:140px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f0fcfb,#ffffff);margin-bottom:10px}
+
+.price{font-weight:700;color:var(--accent)}
+
+.footer{margin-top:28px;padding:18px;text-align:center;color:var(--muted)}
+
+/* forms */
+form{display:block;margin-top:8px}
+label{display:block;font-size:13px;margin:8px 0 4px}
+input[type=text],input[type=email],input[type=password],textarea,select{width:100%;padding:10px;border:1px solid #e3e7e7;border-radius:8px}
+button{background:var(--accent);color:#fff;padding:10px 14px;border:none;border-radius:8px;cursor:pointer}
+small.note{color:var(--muted)}
+
+/* simple table for admin list */
+.table{width:100%;border-collapse:collapse;margin-top:8px}
+.table th,.table td{padding:8px;border-bottom:1px solid #f0f0f0;text-align:left}
+@media(max-width:600px){
+  .header{flex-direction:column;align-items:flex-start}
+  .hero{flex-direction:column}
+}

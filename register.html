@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daftar - AdamMart</title><link rel="stylesheet" href="css/style.css"></head><body>
+<div class="container">
+  <header class="header"><a class="brand" href="index.html"><div class="logo">AM</div><div><strong>AdamMart</strong></div></a>
+  <nav><ul><li><a href="index.html">Beranda</a></li><li><a href="products.html">Produk</a></li><li><a href="register.html">Daftar</a></li><li><a href="add-product.html">Jual</a></li><li><a href="contact.html">Kontak</a></li></ul></nav></header>
+
+  <section class="card" style="margin-top:12px">
+    <h2>Daftar Member</h2>
+    <p>Isi data berikut untuk membuat akun pembeli atau penjual.</p>
+    <form id="registerForm" onsubmit="return onSubmit(event)">
+      <label for="name">Nama lengkap</label>
+      <input id="name" name="name" type="text" required>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required>
+      <label for="role">Peran</label>
+      <select id="role" name="role"><option value="buyer">Pembeli</option><option value="seller">Penjual</option></select>
+      <label for="password">Kata sandi</label>
+      <input id="password" name="password" type="password" required>
+      <p><small class="note">Dengan mendaftar Anda menyetujui syarat & ketentuan.</small></p>
+      <button type="submit">Daftar</button>
+    </form>
+    <div id="result" style="margin-top:12px"></div>
+  </section>
+
+  <footer class="footer card">© 2025 AdamMart</footer>
+</div>
+
+<script>
+function onSubmit(e){
+  e.preventDefault();
+  const name=document.getElementById('name').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const role=document.getElementById('role').value;
+  if(!name||!email){ alert('Lengkapi nama dan email'); return false; }
+  // Simulasi penyimpanan lokal (localStorage)
+  const users=JSON.parse(localStorage.getItem('pk_users')||'[]');
+  users.push({name,email,role,registeredAt:new Date().toISOString()});
+  localStorage.setItem('pk_users', JSON.stringify(users));
+  document.getElementById('result').innerText = 'Pendaftaran sukses. Silakan cek halaman Produk.';
+  document.getElementById('registerForm').reset();
+  return false;
+}
+</script>
+</body></html>

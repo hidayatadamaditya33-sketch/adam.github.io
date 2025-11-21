@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jual Produk - AdamMart</title><link rel="stylesheet" href="css/style.css"></head><body>
+<div class="container">
+  <header class="header"><a class="brand" href="index.html"><div class="logo">AM</div><div><strong>AdamMart</strong></div></a>
+  <nav><ul><li><a href="index.html">Beranda</a></li><li><a href="products.html">Produk</a></li><li><a href="register.html">Daftar</a></li><li><a href="add-product.html">Jual</a></li><li><a href="contact.html">Kontak</a></li></ul></nav></header>
+
+  <section class="card" style="margin-top:12px">
+    <h2>Form Input Produk</h2>
+    <p>Form ini menyimpan data produk di browser (demo). Data tidak dikirim ke server.</p>
+    <form id="productForm" onsubmit="return saveProduct(event)">
+      <label for="title">Nama produk</label>
+      <input id="title" name="title" type="text" required>
+      <label for="price">Harga (IDR)</label>
+      <input id="price" name="price" type="text" required>
+      <label for="stock">Stok</label>
+      <input id="stock" name="stock" type="text" required>
+      <label for="desc">Deskripsi singkat</label>
+      <textarea id="desc" name="desc" rows="4"></textarea>
+      <p><small class="note">Untuk demo, Anda tidak perlu mengunggah gambar; thumbnail otomatis dibuat.</small></p>
+      <button type="submit">Simpan Produk</button>
+    </form>
+
+    <div id="savedList" style="margin-top:12px"></div>
+  </section>
+
+  <footer class="footer card">© 2025 AdamMart</footer>
+</div>
+
+<script>
+function saveProduct(e){
+  e.preventDefault();
+  const title=document.getElementById('title').value.trim();
+  const price=document.getElementById('price').value.trim();
+  const stock=document.getElementById('stock').value.trim();
+  const desc=document.getElementById('desc').value.trim();
+  if(!title||!price) { alert('Isi nama produk dan harga'); return false; }
+  const products=JSON.parse(localStorage.getItem('pk_products')||'[]');
+  products.push({id:Date.now(),title,price,stock,desc});
+  localStorage.setItem('pk_products', JSON.stringify(products));
+  renderList();
+  document.getElementById('productForm').reset();
+  return false;
+}
+function renderList(){
+  const products=JSON.parse(localStorage.getItem('pk_products')||'[]');
+  if(!products.length){ document.getElementById('savedList').innerHTML='<p class="note">Belum ada produk tersimpan.</p>'; return; }
+  let html='<table class="table"><tr><th>Nama</th><th>Harga</th><th>Stok</th></tr>';
+  products.forEach(p=> html += `<tr><td>${p.title}</td><td>Rp ${p.price}</td><td>${p.stock}</td></tr>`);
+  html += '</table>';
+  document.getElementById('savedList').innerHTML = html;
+}
+renderList();
+</script>
+</body></html>
